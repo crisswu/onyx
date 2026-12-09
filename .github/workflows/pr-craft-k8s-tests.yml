@@ -129,7 +129,7 @@ jobs:
             "${BASE_IMAGE_REGISTRY:-docker.io}/library/registry:2"
 
       - name: Build and push sandbox image
-        uses: docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
         with:
           context: ./backend/onyx/server/features/build/sandbox/image
           file: ./backend/onyx/server/features/build/sandbox/image/Dockerfile
@@ -146,7 +146,7 @@ jobs:
 
       # Backend image runs the sandbox-proxy via `python -m onyx.sandbox_proxy.server`.
       - name: Build and push backend image
-        uses: docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
         with:
           context: ./backend
           file: ./backend/Dockerfile
